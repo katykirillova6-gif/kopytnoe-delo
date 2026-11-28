@@ -369,6 +369,13 @@ input::placeholder,textarea::placeholder{color:#8F8E89}input:focus,textarea:focu
 .ru-map .m-tag-t{font-family:"Inter Tight",Inter,sans-serif;font-size:21px;font-weight:600;fill:#1F1F1F;letter-spacing:-.01em;pointer-events:none}
 @keyframes m-pulse{0%{transform:scale(1);opacity:.4}100%{transform:scale(2.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ru-map .m-pulse{animation:none;opacity:.2;transform:scale(1.8)}}
+
+@media (min-width:721px){
+.dlg{padding:30px 40px 30px!important}
+.dlg [role=group]{margin:12px 0 10px!important}
+.dlg-lead{margin-bottom:16px!important}
+.dlg form{gap:14px!important}
+}
 /* ---- static-build additions ---- */
 .modal-wrap{display:none!important}.modal-wrap.open{display:flex!important}
 .m-tab{min-height:42px;padding:0 16px;border-radius:12px;border:1.5px solid #BDBCB7;background:#fff;color:#1F1F1F;font:inherit;font-size:16px;cursor:pointer}
