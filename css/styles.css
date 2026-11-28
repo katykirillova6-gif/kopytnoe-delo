@@ -412,6 +412,12 @@ input::placeholder,textarea::placeholder{color:#8F8E89}input:focus,textarea:focu
 @keyframes menu-in{from{transform:translateY(-100%)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.hdr-menu{animation:none}.live-dot{animation:none}}
 @media (max-width:720px){.hdr-menu{padding:92px 20px 28px!important}.menu-x{top:14px;right:16px}}
+
+@media (min-width:1281px){.hdr-tel-t{display:flex;flex-direction:column;align-items:flex-start;gap:3px;line-height:1}.hdr-tel{padding:0 20px}.hdr-hours{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:400;color:#6B6B6B}.hdr-hours .live-dot{width:6px;height:6px;animation-name:live-dot-s}}
+@keyframes live-dot-s{0%{box-shadow:0 0 0 0 rgba(47,180,90,.55)}70%{box-shadow:0 0 0 6px rgba(47,180,90,0)}100%{box-shadow:0 0 0 0 rgba(47,180,90,0)}}
+.hdr:not(.is-solid) .hdr-hours{color:rgba(255,255,255,.75)}
+.hdr-menu .menu-links a{font-size:26px!important;padding:7px 0!important}
+.hdr-menu .menu-tel{color:#C2404A!important}
 /* ---- static-build additions ---- */
 .modal-wrap{display:none!important}.modal-wrap.open{display:flex!important}
 .m-tab{min-height:42px;padding:0 16px;border-radius:12px;border:1.5px solid #BDBCB7;background:#fff;color:#1F1F1F;font:inherit;font-size:16px;cursor:pointer}
