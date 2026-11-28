@@ -103,6 +103,23 @@
     el.addEventListener('mouseleave', function () { setReg(null); });
   });
 
+
+  /* ---------- Карта: на телефоне двигается пальцем ---------- */
+  (function () {
+    var crop = $('#mapCrop'), hint = $('.map-hint');
+    if (!crop) return;
+    function init() {
+      if (crop.scrollWidth > crop.clientWidth + 4) crop.scrollLeft = crop.scrollWidth * 0.25 - crop.clientWidth / 2;
+    }
+    init();
+    window.addEventListener('load', init);
+    var moved = true;
+    setTimeout(function () { moved = false; }, 800);
+    crop.addEventListener('scroll', function () {
+      if (!moved && hint) { moved = true; hint.classList.add('is-off'); }
+    }, { passive: true });
+  })();
+
   /* ---------- Клики ---------- */
   var acts = {
     toggleMenu: function () { setMenu(!menuOpen); },
