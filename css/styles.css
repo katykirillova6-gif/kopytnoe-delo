@@ -339,6 +339,7 @@ input::placeholder,textarea::placeholder{color:#8F8E89}input:focus,textarea:focu
 /* ---- v19: общие ---- */
 .kmk-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .br-m{display:none}
+.fm-submit{width:auto!important;justify-content:center!important}
 @media (max-width:720px){
 .br-m{display:inline}
 .map-crop{overflow:hidden;aspect-ratio:1/.568}
@@ -352,6 +353,7 @@ input::placeholder,textarea::placeholder{color:#8F8E89}input:focus,textarea:focu
 .dlg textarea{min-height:76px}
 .dlg [role=group]{margin:12px 0 10px!important}
 .dlg [role=group]{gap:6px!important}.dlg [role=group] button{min-height:36px!important;padding:0 10px!important;font-size:13px!important;border-radius:10px!important}
+.fm-submit{width:100%!important;justify-content:space-between!important}
 .kmk-btns{display:grid;grid-template-columns:1fr}
 .kmk-btns .btn{justify-content:space-between}
 .ct-msg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
