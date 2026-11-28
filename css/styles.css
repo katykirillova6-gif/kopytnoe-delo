@@ -335,6 +335,29 @@ input::placeholder,textarea::placeholder{color:#8F8E89}input:focus,textarea:focu
 .faq summary::after{width:38px;height:38px}
 .ft-nav{font-size:16px}
 }
+
+/* ---- v19: общие ---- */
+.kmk-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.br-m{display:none}
+@media (max-width:720px){
+.br-m{display:inline}
+.map-crop{overflow:hidden;aspect-ratio:1/.568}
+.map-crop .ru-map{width:227.3%;max-width:none;margin-left:-13.6%;margin-top:-43.2%}
+.dlg{padding:22px 18px 20px!important;border-radius:24px!important}
+.dlg-t{font-size:24px;margin-bottom:8px!important}
+.dlg-lead{font-size:15px!important;line-height:1.4;margin:0 0 14px!important}
+.dlg form{gap:10px!important}
+.dlg input,.dlg textarea{min-height:46px;padding:11px 14px}
+.dlg label{font-size:14px}
+.dlg textarea{min-height:76px}
+.dlg [role=group]{margin:12px 0 10px!important}
+.dlg [role=group]{gap:6px!important}.dlg [role=group] button{min-height:36px!important;padding:0 10px!important;font-size:13px!important;border-radius:10px!important}
+.kmk-btns{display:grid;grid-template-columns:1fr}
+.kmk-btns .btn{justify-content:space-between}
+.ct-msg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.ct-msg .btn-o{width:100%;box-sizing:border-box}
+.cl-h{font-size:34px;text-wrap:balance}
+}
 /* ---- static-build additions ---- */
 .modal-wrap{display:none!important}.modal-wrap.open{display:flex!important}
 .m-tab{min-height:42px;padding:0 16px;border-radius:12px;border:1.5px solid #BDBCB7;background:#fff;color:#1F1F1F;font:inherit;font-size:16px;cursor:pointer}
