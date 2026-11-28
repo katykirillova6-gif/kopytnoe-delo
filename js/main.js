@@ -20,6 +20,7 @@
   function setMenu(v) {
     menuOpen = v;
     if (menu) menu.style.display = v ? 'flex' : 'none';
+    document.documentElement.style.overflow = v ? 'hidden' : '';
     if (burger) burger.setAttribute('aria-expanded', v ? 'true' : 'false');
     paintHeader();
   }
@@ -125,7 +126,7 @@
     if (!fn) return;
     // клик по подложке закрывает окно только если кликнули именно по ней
     if ((el.getAttribute('data-act') === 'closeModal' || el.getAttribute('data-act') === 'closeProdInfo') && el.classList.contains('modal-wrap') && e.target !== el) return;
-    if (el.tagName === 'A') e.preventDefault();
+    if (el.tagName === 'A' && (el.getAttribute('href') || '#') === '#') e.preventDefault();
     fn();
   });
   document.addEventListener('keydown', function (e) {
