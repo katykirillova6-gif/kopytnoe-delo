@@ -20,7 +20,7 @@ if (empty($_POST['agree1']) || empty($_POST['agree2'])) { http_response_code(422
 $labels = [
   'source' => 'Откуда', 'topic' => 'Тема', 'name' => 'Имя', 'phone' => 'Телефон',
   'org' => 'Организация', 'place' => 'Где находится хозяйство', 'heads' => 'Поголовье',
-  'role' => 'Должность', 'company' => 'Компания', 'region' => 'Регион', 'comment' => 'Комментарий',
+  'role' => 'Должность', 'company' => 'Компания', 'region' => 'Регион', 'torg' => 'Хозяйство', 'tregion' => 'Регион', 'tcount' => 'Сколько человек обучать', 'comment' => 'Комментарий',
 ];
 $lines = [];
 foreach ($labels as $k => $label) {
@@ -31,7 +31,9 @@ foreach ($labels as $k => $label) {
 $lines[] = 'Согласие на обработку данных и политику: да';
 $lines[] = 'Дата: ' . date('d.m.Y H:i');
 
-$subject = '=?UTF-8?B?' . base64_encode('Заявка с сайта «Копытное дело»') . '?=';
+$subjText = 'Заявка с сайта «Копытное дело»';
+if (($_POST['topic'] ?? '') === 'Обучение') $subjText .= ' — Обучение';
+$subject = '=?UTF-8?B?' . base64_encode($subjText) . '?=';
 $headers = "From: $FROM\r\nReply-To: $FROM\r\nContent-Type: text/plain; charset=UTF-8\r\nMIME-Version: 1.0";
 $sent = @mail($TO, $subject, implode("\n", $lines), $headers);
 if (!$sent) { http_response_code(500); out(false, 'Не удалось отправить заявку. Позвоните: +7 912 455-59-64.'); }
