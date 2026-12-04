@@ -156,6 +156,8 @@
 
   /* ---------- Отправка форм ---------- */
   var ERR = 'Не удалось отправить заявку. Позвоните: +7 912 455-59-64.';
+  // Адрес веб-приложения Google Apps Script (скрипт приёма заявок). Вставить после публикации скрипта.
+  var LEAD_URL = '';
   $$('[data-lead-form]').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -163,13 +165,17 @@
       var btn = $('button[type="submit"]', f); if (btn) btn.disabled = true;
       var msg = document.createElement('p');
       msg.className = 'fm-msg'; msg.setAttribute('role', 'status');
-      fetch(f.getAttribute('action'), { method: 'POST', body: new FormData(f), headers: { 'X-Requested-With': 'fetch' } })
-        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
-        .then(function (j) {
-          if (j && j.ok) { msg.className += ' ok'; msg.textContent = 'Спасибо! Заявка отправлена, мы свяжемся с вами.'; f.reset(); }
-          else { msg.className += ' err'; msg.textContent = (j && j.error) || ERR; }
-        })
-        .catch(function () { msg.className += ' err'; msg.textContent = ERR; })
+      var data = new URLSearchParams();
+      new FormData(f).forEach(function (v, k) { data.append(k, v); });
+      data.append('page', location.href);
+      var url = LEAD_URL;
+      var ok = function () { msg.className += ' ok'; msg.textContent = 'Спасибо! Заявка отправлена, мы свяжемся с вами.'; f.reset(); };
+      var fail = function () { msg.className += ' err'; msg.textContent = ERR; };
+      var req;
+      if (data.get('website')) req = Promise.resolve(true);             // скрытое поле для ботов
+      else if (!url) req = Promise.reject(new Error('LEAD_URL не задан'));
+      else req = fetch(url, { method: 'POST', mode: 'no-cors', body: data }).then(function () { return true; });
+      req.then(ok, fail)
         .then(function () { if (btn) btn.disabled = false; f.appendChild(msg); });
     });
   });
