@@ -157,7 +157,7 @@
   /* ---------- Отправка форм ---------- */
   var ERR = 'Не удалось отправить заявку. Позвоните: +7 912 455-59-64.';
   // Адрес веб-приложения Google Apps Script (скрипт приёма заявок). Вставить после публикации скрипта.
-  var LEAD_URL = '';
+  var LEAD_URL = 'https://script.google.com/macros/s/AKfycbyrPmOaU2emKMJvfvx5YHrV1MfyfyTqByXxwhjVffGR0DWWrBhtPTh7Bed1TazP5d67xQ/exec';
   $$('[data-lead-form]').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -185,7 +185,7 @@
     if (seen) return;
     var box = document.createElement('div');
     box.className = 'ck'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Уведомление о cookie');
-    box.innerHTML = '<p>Сайт использует файлы cookie и&nbsp;сервис «Яндекс Метрика», чтобы анализировать работу сайта. Продолжая пользоваться сайтом, вы&nbsp;соглашаетесь с&nbsp;этим. <a href="privacy.html#cookie">Подробнее</a></p><button type="button">Понятно</button>';
+    box.innerHTML = '<p>Сайт использует файлы cookie для&nbsp;анализа работы сайта. Продолжая пользоваться сайтом, вы&nbsp;соглашаетесь с&nbsp;этим. <a href="privacy.html#cookie">Подробнее</a></p><button type="button">Окей</button>';
     document.body.appendChild(box);
     setTimeout(function () { box.classList.add('is-on'); }, 1200);
     box.querySelector('button').addEventListener('click', function () {

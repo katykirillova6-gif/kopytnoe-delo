@@ -1,8 +1,0 @@
-{
-  "name": "kopytnoe-delo",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Лендинг «Копытное дело» с приёмом заявок на почту",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" }
-}
