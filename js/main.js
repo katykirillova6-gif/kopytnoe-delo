@@ -179,4 +179,18 @@
         .then(function () { if (btn) btn.disabled = false; f.appendChild(msg); });
     });
   });
+  /* ---------- Уведомление о cookie ---------- */
+  (function () {
+    var seen = false; try { seen = localStorage.getItem('kd-cookie') === '1'; } catch (e) {}
+    if (seen) return;
+    var box = document.createElement('div');
+    box.className = 'ck'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Уведомление о cookie');
+    box.innerHTML = '<p>Сайт использует файлы cookie и&nbsp;сервис «Яндекс Метрика», чтобы анализировать работу сайта. Продолжая пользоваться сайтом, вы&nbsp;соглашаетесь с&nbsp;этим. <a href="privacy.html#cookie">Подробнее</a></p><button type="button">Понятно</button>';
+    document.body.appendChild(box);
+    setTimeout(function () { box.classList.add('is-on'); }, 1200);
+    box.querySelector('button').addEventListener('click', function () {
+      try { localStorage.setItem('kd-cookie', '1'); } catch (e) {}
+      box.classList.remove('is-on'); setTimeout(function () { box.remove(); }, 450);
+    });
+  })();
 })();
